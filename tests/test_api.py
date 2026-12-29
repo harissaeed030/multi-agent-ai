@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 from app.main import app
-from app.config import settings\nfrom pydantic import SecretStr
+from app.config import settings
+from pydantic import SecretStr
 
 client = TestClient(app)
 
