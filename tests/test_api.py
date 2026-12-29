@@ -15,7 +15,7 @@ def test_agents_list(monkeypatch):
     assert {a["name"] for a in response.json()} >= {"analysis", "security", "review"}
 
 def test_task_requires_approval_by_default(monkeypatch, tmp_path):
-    monkeypatch.setattr(settings.api_key, "get_secret_value", lambda: "")
+    monkeypatch.setattr(settings, "api_key", SecretStr(""))
     monkeypatch.setattr(settings, "database_path", str(tmp_path / "test.db"))
     response = client.post("/tasks", json={"task": "Design a safe agent workflow"})
     assert response.status_code == 200
@@ -25,7 +25,7 @@ def test_task_requires_approval_by_default(monkeypatch, tmp_path):
     assert len(body["results"]) == 3
 
 def test_unknown_agent_rejected(monkeypatch):
-    monkeypatch.setattr(settings.api_key, "get_secret_value", lambda: "")
+    monkeypatch.setattr(settings, "api_key", SecretStr(""))
     response = client.post("/tasks", json={"task": "Do a task", "agents": ["missing"]})
     assert response.status_code == 422
 
