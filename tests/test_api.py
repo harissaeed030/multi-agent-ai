@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 from app.main import app
-from app.config import settings
+from app.config import settings\nfrom pydantic import SecretStr
 
 client = TestClient(app)
 
@@ -8,7 +8,7 @@ def test_health():
     assert client.get("/health").json()["status"] == "ok"
 
 def test_agents_list(monkeypatch):
-    monkeypatch.setattr(settings.api_key, "get_secret_value", lambda: "")
+    monkeypatch.setattr(settings, "api_key", SecretStr(""))
     response = client.get("/agents")
     assert response.status_code == 200
     assert {a["name"] for a in response.json()} >= {"analysis", "security", "review"}
@@ -29,6 +29,6 @@ def test_unknown_agent_rejected(monkeypatch):
     assert response.status_code == 422
 
 def test_api_key_enforced(monkeypatch):
-    monkeypatch.setattr(settings.api_key, "get_secret_value", lambda: "secret")
+    monkeypatch.setattr(settings, "api_key", SecretStr("secret"))
     response = client.get("/agents", headers={"X-API-Key": "wrong"})
     assert response.status_code == 401
