@@ -49,7 +49,7 @@ curl -X POST http://localhost:8000/tasks -H 'Content-Type: application/json' \
 - Use a private network, TLS termination, backups and a production database before production use.
 
 ## Roadmap (not yet implemented)
-Provider-backed LLM calls, async job queue, durable workflow engine, RBAC/users/tenancy, MCP tool sandbox, vector memory/RAG, streaming, rate limits, observability, full frontend task console and deployment hardening.
+Async job queue, durable workflow engine, RBAC/users/tenancy, MCP tool sandbox, vector memory/RAG, streaming, rate limits, observability, full frontend task console and deployment hardening.
 
 ## Status
 This is a foundation release, not a fully autonomous or production-certified multi-agent product. Review and complete the roadmap before enabling real-world actions.
