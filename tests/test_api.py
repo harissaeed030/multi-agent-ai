@@ -33,3 +33,14 @@ def test_api_key_enforced(monkeypatch):
     monkeypatch.setattr(settings, "api_key", SecretStr("secret"))
     response = client.get("/agents", headers={"X-API-Key": "wrong"})
     assert response.status_code == 401
+
+def test_task_approval_records_decision(monkeypatch, tmp_path):
+    monkeypatch.setattr(settings, "api_key", SecretStr(""))
+    monkeypatch.setattr(settings, "database_path", str(tmp_path / "approval.db"))
+    created = client.post("/tasks", json={"task": "Review deployment plan"}).json()
+    response = client.post(
+        f"/tasks/{created['task_id']}/approval",
+        json={"approved": False, "reason": "Needs security review"},
+    )
+    assert response.status_code == 200
+    assert response.json()["status"] == "rejected"
